@@ -1,69 +1,59 @@
-# React + TypeScript + Vite
+# Full-Stack PDF E-Commerce Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a complete, full-stack web application for an e-commerce platform that sells PDF books. It features user authentication, an admin panel for content management, secure payments with Razorpay, and a unique offline-first reading capability.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **User Authentication:** Secure user registration and login with JWT-based authentication.
+-   **Admin Panel:** A dedicated section for administrators to upload new books, cover images, and set prices.
+-   **Dynamic Catalog:** Browse books by category or view the latest additions.
+-   **Secure Payments:** Integration with Razorpay for a seamless and secure checkout process.
+-   **Persistent Library:** Purchased books are permanently linked to a user's account in the database.
+-   **Secure File Access:**
+    -   **Online Viewing:** PDFs are served via temporary, secure pre-signed URLs from AWS S3.
+    -   **Offline Reading:** Users can "download" books for offline access. The PDF data is encrypted and stored locally in the browser's IndexedDB, making it unshareable.
+-   **Responsive UI:** A modern, mobile-first interface built with React and Tailwind CSS.
 
-## Expanding the ESLint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### **Frontend**
+-   **Framework:** React with Vite
+-   **Language:** TypeScript
+-   **Styling:** Tailwind CSS
+-   **Client-Side Storage:** Dexie.js (for IndexedDB) & Web Crypto API
+-   **PDF Viewing:** @react-pdf-viewer
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### **Backend**
+-   **Framework:** Node.js with Express
+-   **Language:** TypeScript
+-   **Database:** PostgreSQL
+-   **Authentication:** JSON Web Tokens (JWT) with bcrypt for password hashing
+-   **File Storage:** AWS S3 for secure object storage
+-   **Payments:** Razorpay API
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Prerequisites
+-   Node.js (v18 or later)
+-   PostgreSQL database
+-   An AWS account with an S3 bucket
+-   A Razorpay account for API keys
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Backend Setup (`/server`)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  Navigate to the `server` directory: `cd server`
+2.  Install dependencies: `npm install`
+3.  Create a `.env` file by copying the example: `cp .env.example .env`
+4.  Fill in the required credentials in your new `.env` file (Database, AWS, Razorpay, JWT_SECRET).
+5.  Set up your PostgreSQL database tables (you can add your `schema.sql` file to the repo).
+6.  Start the server: `npm run dev`
+    - The backend will be running at `http://localhost:4000`.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Frontend Setup (root `/`)
+
+1.  Navigate to the root directory.
+2.  Install dependencies: `npm install`
+3.  Create a `.env` file from the example: `cp .env.example .env`
+4.  Fill in your `VITE_RAZORPAY_KEY_ID` in the `.env` file.
+5.  Start the client: `npm run dev`
+    - The frontend will be running at `http://localhost:5173` (or another port if 5173 is busy).
